@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Header Example</title>
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    .blog-section {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 0 15px;
+        text-align: center;
+      }
+      
+      .blog-section h2 {
+        font-size: 20px;
+        margin-bottom: 6px;
+      }
+      
+      .blog-section h3 {
+        font-size: 14px;
+        margin-bottom: 25px;
+        font-weight: 400;
+      }
+      
+      /* 3 per row, 2 rows total [web:12][web:19] */
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px 30px;
+      }
+      
+      /* individual card */
+      .blog-card {
+        text-align: left;
+      }
+      
+      .blog-card img {
+        width: 100%;
+        display: block;
+        border-radius: 18px;
+        margin-bottom: 10px;
+        object-fit: cover;
+      }
+      
+      .blog-card h4 {
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+      
+      .blog-card .meta {
+        font-size: 12px;
+        color: #777;
+        margin-bottom: 4px;
+      }
+      
+      .blog-card p {
+        font-size: 13px;
+        color: #444;
+      }
+      
+      /* blink animation only for 2nd item of each row [web:3][web:5] */
+      .blog-card--blink img {
+        animation: blink 1.4s linear infinite;
+      }
+      
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50%      { opacity: 0.2; }
+      }
+      
+      /* tablet: 2 per row */
+      @media (max-width: 900px) {
+        .blog-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      
+      /* mobile: 1 per row */
+      @media (max-width: 600px) {
+        .blog-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      
+</style>
+</head>
+<body>
+    <div class="header-top">
+        <span class="promo">Free Deliver Above 999</span>
+        <span class="promo-center">Get 25%Off for first order</span>
+        <span class="call-blink" id="callText">Call-123-456-789</span>
+    </div>
+    <header class="main-header">
+        <div class="logo-blink" id="logoText">
+          <span>Bakery</span>
+        </div>
+        <div class="search-bar">
+          <input type="text" placeholder="Search product" />
+          <button>&#128269;</button>
+        </div>
+       
+        <div class="icon-set" >
+          <div class="menu-container">
+            <button class="menu-toggle-button" aria-expanded="false">
+                <img src="images/pexels-cristian-rojas-8446838.png" alt="User Image/Account Icon">
+            </button>
+            
+            <div class="dropdown-menu">
+                <h3 class="menu-title">My Accounts</h3>
+                <hr class="menu-divider">
+                <ul class="menu-list">
+                    <li><a href="personal.html">Personal Information</a></li>
+                    <li><a href="downloadinvoice.html">My order</a></li>
+                    <li><a href="track.html">Tracking order</a></li>
+                    <li><a href="password.html">Password Manager</a></li>
+                    <li class="logout-item"><a href="logout.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+          <button title="Heart" onclick="window.location.href='heart.html'"><img src="images/heart.png" alt="Heart" /></button>
+          <button title="Add to Cart" onclick="window.location.href='buynow.html'"><img src="images/add to cart.png" alt="Cart" /></button>
+          <button title="Notifications" onclick="window.location.href='index.html'"><img src="images/notification.jpeg" alt="Notifications" /></button>
+        </div>
+      </header>
+      
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="category.html">Categories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="blog.html">Blog</a>
+        <a href="contactus.html">Contact us</a>
+    </nav>
+
+<section class="blog-section">
+    <h2>Freshly Baked Stories Our Blogs</h2>
+    <h3>From Our Oven to Your Inbox</h3>
+  
+    <div class="blog-grid">
+      <!-- ROW 1 -->
+      <article class="blog-card">
+        <img src="images/Délicieux gâteau d'anniversaire avec bougies… (1) 1.png" alt="Perfect sponge cake" />
+        <h4>Perfect sponge Cake</h4>
+        <p class="meta">Aug, 14,2025 · Birthday cake</p>
+        <p>Light, fluffy sponge with creamy frosting.</p>
+      </article>
+  
+      <article class="blog-card blog-card--blink">
+        <img src="images/chef.png" alt="Baker at work" />
+        <h4>Discover the art of baking</h4>
+        <p class="meta">Aug, 14,2025 · Our story</p>
+        <p>Behind‑the‑scenes stories from our bakery.</p>
+      </article>
+  
+      <article class="blog-card">
+        <img src="images/de1a6b55-df51-4a0a-b96a-139f0fb5719a 1.png" alt="Chocolate cake" />
+        <h4>Choco Elite Cake</h4>
+        <p class="meta">Aug, 14,2025 · Child special</p>
+        <p>Rich chocolate delight for all ages.</p>
+      </article>
+  
+      <!-- ROW 2 -->
+      <article class="blog-card">
+        <img src="images/ChatGPT Image Aug 31, 2025, 10_40_19 AM 2.png" alt="Baking with kids" />
+        <h4>Baking with fun flour & memories</h4>
+        <p class="meta">Aug, 14,2025 · Family & Baking</p>
+        <p>Tips for joyful baking with your little ones.</p>
+      </article>
+  
+      <article class="blog-card blog-card--blink">
+        <img src="images/b8bf2d45-3ac0-4079-9896-de03a95a02ea 1.png" alt="Bakery team" />
+        <h4>Behind the scenes: A day in our Bakery</h4>
+        <p class="meta">Aug, 14,2025 · Our story</p>
+        <p>A glimpse into the busy life of our team.</p>
+      </article>
+  
+      <article class="blog-card">
+        <img src="images/Group 30859.png" alt="Plain cake" />
+        <h4>Top 5 flavours must try</h4>
+        <p class="meta">Aug, 14,2025 · Seasonal Favourites</p>
+        <p>Discover our favourite seasonal flavours.</p>
+      </article>
+    </div>
+  </section>
+  <footer class="bakery-footer">
+    <!-- Top features section -->
+    <div class="footer-features">
+      <div class="feature">
+        <img src="images/pAY.png" alt="Free shipping">
+        <div>
+          <span class="feat-title pink">Free shipping</span>
+          <span class="feat-desc">free shipping on all your order</span>
+        </div>
+      </div>
+      <div class="feature">
+        <img src="images/kkll.png" alt="Secure payment">
+        <div>
+          <span class="feat-title purple">Secure payment</span>
+          <span class="feat-desc">We ensure your money is save</span>
+        </div>
+      </div>
+      <div class="feature">
+        <img src="images/pexels-cottonbro-cg-studio-70588080-8832724.png" alt="24/7 Customersupport">
+        <div>
+          <span class="feat-title red">24/7 Customersupport</span>
+          <span class="feat-desc">instant access to success</span>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Footer links section -->
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="brand-circle">
+          <span class="brand-text">Bakery</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div>
+          <span>Customer service</span><br>
+          <a href="#">My Account</a><br>
+          <a href="#">Checkup</a><br>
+          <a href="#">FAQ</a><br>
+          <a href="#">Return</a>
+        </div>
+        <div>
+          <span>Company</span><br>
+          <a href="#">About us</a><br>
+          <a href="#">Blogs</a><br>
+          <a href="#">Contact us</a><br>
+          <a href="#">Career</a>
+        </div>
+        <div>
+          <span>Our information</span><br>
+          <a href="#">Privacy</a><br>
+          <a href="#">Terms & Condition</a><br>
+          <a href="#">Customer Feed back</a>
+        </div>
+        <div class="footer-contact">
+          <span>Mobile: 123–456–789</span><br>
+          <span>Email_Bakery@gmail.com</span><br>
+          <span>Address : 12, north city-001</span>
+          <div class="footer-social">
+            <a href="#" title="Whatsapp"><img src="whatsapp-icon.png" alt="Whatsapp"></a>
+            <a href="#" title="Call"><img src="call-icon.png" alt="Call"></a>
+            <a href="#" title="Instagram"><img src="instagram-icon.png" alt="Instagram"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Copyright -->
+    <div class="footer-copy">
+      <span>© 2025 Bakery. co. All rights reserved.</span><br>
+      <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+  
+  
+
+
+<script>
+// script.js
+// Call text blinks green and brown
+const call = document.getElementById('callText');
+let callIsGreen = true;
+setInterval(() => {
+if (callIsGreen) {
+call.style.color = '#8d6b41'; // Brown
+} else {
+call.style.color = '#2ecc40'; // Green
+}
+callIsGreen = !callIsGreen;
+}, 700);
+
+// Logo text blinks red and light brown
+const logo = document.getElementById('logoText');
+let logoIsRed = true;
+setInterval(() => {
+if (logoIsRed) {
+logo.firstElementChild.style.color = '#fa5050'; // Red
+} else {
+logo.firstElementChild.style.color = '#daab82'; // Light brown
+}
+logoIsRed = !logoIsRed;
+}, 850);
+
+
+
+
+
+
+</script>
+</body>
+</html>
+
+  

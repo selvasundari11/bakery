@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Header Example</title>
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    .shop-section {
+        display: flex;
+        flex-wrap: wrap;
+        background: #fff;
+        border-radius: 10px;
+        padding: 0;
+        gap: 2rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        max-width: 1300px;
+        margin: 0 auto;
+        height: 100vh;
+        align-items: stretch;
+        box-sizing: border-box;
+    }
+    
+    /* top filter bar */
+    .shop-filters {
+        width: 100%;
+        padding: 0.75rem 1.5rem;
+        display: flex;
+        align-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        border-bottom: 1px solid #eee;
+    }
+    
+    /* image block (left) */
+    .sidebar-image {
+        flex: 1 1 240px;
+        min-width: 240px;
+        max-width: 280px;
+        overflow: hidden;
+    }
+    
+    .sidebar-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    
+    /* sidebar (hidden first) */
+    .sidebar {
+        flex: 1 1 240px;
+        min-width: 240px;
+        max-width: 280px;
+        background: #fafafa;
+        border-right: 1px solid #eee;
+        padding: 2rem 1rem;
+        box-sizing: border-box;
+        height: 100%;
+        overflow-y: auto;
+        display: none;
+    }
+    
+    .sidebar.active {
+        display: block;
+    }
+    
+    .sidebar-image.hidden {
+        display: none;
+    }
+    
+    .filter-toggle {
+        cursor: pointer;
+        font-size: 1.2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #ddd;
+    }
+    
+    .filter-group {
+        margin-bottom: 1.4rem;
+    }
+    
+    .filter-btn {
+        margin-top: 1rem;
+        padding: 0.4rem 1.2rem;
+        background: #ff3e6c;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    
+    /* main content */
+    .main-content {
+        flex: 4 1 600px;
+        padding: 2rem;
+        box-sizing: border-box;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    
+    /* hero image */
+    .hero-image {
+        width: 100%;
+        max-height: 180px;
+        object-fit: cover;
+        border-radius: 14px;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+        display: block;
+        animation: blinkFadeImg 2s infinite alternate;
+    }
+    
+    @keyframes blinkFadeImg {
+        0%   { filter: brightness(1) opacity(0.85); }
+        50%  { filter: brightness(1.4) opacity(1); }
+        100% { filter: brightness(1) opacity(0.85); }
+    }
+    
+    /* products */
+    .products h2 {
+        margin-bottom: 1.5rem;
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+    
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+    
+    .product-card {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        padding: 1rem;
+        text-align: center;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .product-card img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-bottom: 1rem;
+    }
+    
+    .product-title {
+        font-weight: 600;
+        margin: 0.4rem 0;
+    }
+    
+    .product-price {
+        color: #ff3e6c;
+        font-size: 1.1rem;
+        margin: 0.2rem 0 1rem 0;
+    }
+    
+    .buy-btn {
+        background: #ff3e6c;
+        color: #fff;
+        border: none;
+        padding: 0.6rem 1.2rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+    
+    /* responsive */
+    @media (max-width: 1050px) {
+        .product-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    @media (max-width: 750px) {
+        .shop-section {
+            flex-direction: column;
+            gap: 0;
+            height: auto;
+        }
+    
+        .sidebar,
+        .sidebar-image {
+            max-width: none;
+            width: 100%;
+            height: auto;
+        }
+    
+        .sidebar-image img {
+            height: 220px;
+        }
+    
+        .main-content {
+            padding: 1rem;
+        }
+    }
+    
+    @media (max-width: 540px) {
+        .main-content { padding: 0.6rem; }
+        .product-grid { grid-template-columns: 1fr; gap: 1rem; }
+        .hero-image { height: 120px; }
+    }
+    
+</style>
+</head>
+<body>
+    <div class="header-top">
+        <span class="promo">Free Deliver Above 999</span>
+        <span class="promo-center">Get 25%Off for first order</span>
+        <span class="call-blink" id="callText">Call-123-456-789</span>
+    </div>
+    <header class="main-header">
+        <div class="logo-blink" id="logoText">
+          <span>Bakery</span>
+        </div>
+        <div class="search-bar">
+          <input type="text" placeholder="Search product" />
+          <button>&#128269;</button>
+        </div>
+     
+        <div class="icon-set" >
+          <div class="menu-container">
+            <button class="menu-toggle-button" aria-expanded="false">
+                <img src="images/pexels-cristian-rojas-8446838.png" alt="User Image/Account Icon">
+            </button>
+            
+            <div class="dropdown-menu">
+                <h3 class="menu-title">My Accounts</h3>
+                <hr class="menu-divider">
+                <ul class="menu-list">
+                    <li><a href="personal.html">Personal Information</a></li>
+                    <li><a href="downloadinvoice.html">My order</a></li>
+                    <li><a href="track.html">Tracking order</a></li>
+                    <li><a href="password.html">Password Manager</a></li>
+                    <li class="logout-item"><a href="logout.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+          <button title="Heart" onclick="window.location.href='heart.html'"><img src="images/heart.png" alt="Heart" /></button>
+          <button title="Add to Cart" onclick="window.location.href='buynow.html'"><img src="images/add to cart.png" alt="Cart" /></button>
+          <button title="Notifications" onclick="window.location.href='index.html'"><img src="images/notification.jpeg" alt="Notifications" /></button>
+        </div>
+      </header>
+      
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="category.html">Categories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="blog.html">Blog</a>
+        <a href="contactus.html">Contact us</a>
+    </nav>
+<div class="shop-section">
+    <!-- TOP FILTER LABEL (click to open sidebar) -->
+    <div class="shop-filters" id="filterToggleTop">
+        <label>Filter options</label>
+    </div>
+
+    <!-- LEFT: image (shown first) -->
+    <div class="sidebar-image" id="sidebarImage">
+        <img src="images/Frame 427318967.png" alt="Sidebar Image">
+    </div>
+
+    <!-- LEFT: sidebar (hidden first) -->
+    <aside class="sidebar" id="filterSidebar">
+        <h3 class="filter-toggle">Filter Options ▼</h3>
+
+        <div class="filter-content">
+            <div class="filter-group">
+                <label>Category</label>
+                <div>
+                    <input type="checkbox" id="cakes"><label for="cakes">Cakes</label><br>
+                    <input type="checkbox" id="pastries"><label for="pastries">Pastries</label><br>
+                    <input type="checkbox" id="breads"><label for="breads">Breads</label><br>
+                    <input type="checkbox" id="cookies"><label for="cookies">Cookies &amp; Biscuits</label><br>
+                    <input type="checkbox" id="specials"><label for="specials">Seasonal Specials</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Price</label><br>
+                <input type="range" id="price" min="10" max="600" value="300">
+                <output id="priceValue">300</output>
+            </div>
+
+            <div class="filter-group">
+                <label>Maintenance</label>
+                <div>
+                    <input type="radio" name="m" id="low"><label for="low">Low</label><br>
+                    <input type="radio" name="m" id="high"><label for="high">High</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Availability</label>
+                <div>
+                    <input type="radio" name="availability" id="in-stock"><label for="in-stock">In Stock</label><br>
+                    <input type="radio" name="availability" id="out-stock"><label for="out-stock">Out Of Stock</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Ratings</label>
+                <div>
+                    <input type="radio" name="rating" id="five-star"><label for="five-star">5 Star</label><br>
+                    <input type="radio" name="rating" id="four-star"><label for="four-star">4 Star &amp; Above</label>
+                </div>
+
+                <button class="filter-btn">Search</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- RIGHT: products (keep your product cards as before) -->
+    <div class="main-content">
+        <img id="hero-img"
+             src="images/Homemade pastries and cakes in pastry shop _ Premium AI-generated image 2.png"
+             alt="Hero" class="hero-image">
+
+        <main class="products">
+            <h2>Shop Categories</h2>
+            <div class="product-grid">
+                <div class="product-card"><img src="images/decorated doughnuts,food,gourmet desserts,donut… 1.png" alt="Product 1"><div class="product-title">Donuts</div><div class="product-price">$345</div><button class="buy-btn" onclick="window.location.href='buynow.html'">Buy now</button></div>
+                <div class="product-card"><img src="images/aef2fbe6-dabf-4bfb-99e7-940853ecd7f6 1.png" alt="Product 2"><div class="product-title">Breakfast Biscuits</div><div class="product-price">$147</div><button class="buy-btn">Buy now</button></div>
+                <div class="product-card"><img src="images/ice cream,cake,yummy,ice cream… 1.png" alt="Product 3"><div class="product-title">Birthday Grain Buns</div><div class="product-price">$499</div><button class="buy-btn">Buy now</button></div>
+                <div class="product-card"><img src="images/04ec1000-7ead-4a2d-a7f2-07eeefb6f0a8 1.png" alt="Product 4"><div class="product-title">Muffins Cupcakes</div><div class="product-price">$289</div><button class="buy-btn">Buy now</button></div>
+                <div class="product-card"><img src="images/Bite missing from a mini chocolate tart_ 1.png" alt="Product 5"><div class="product-title">Area & Tarts</div><div class="product-price">$159</div><button class="buy-btn">Buy now</button></div>
+                <div class="product-card"><img src="images/CHEESY SPINACH AND BACON FILLED PASTRIES… 1.png" alt="Product 6"><div class="product-title">Savory Buns</div><div class="product-price">$239</div><button class="buy-btn">Buy now</button></div>
+                <div class="product-card"><img src="images/5a992a0e-6755-41f9-ba80-6cff07eada94 1.png" alt="Product 7"><div class="product-title">Gift Boxes & Hampers</div><div class="product-price">$115</div><button class="buy-btn">Buy now</button></div>
+                <div class="product-card"><img src="images/Stock-Foto „Celebrating a special occasion with a… 1.png" alt="Product 8"><div class="product-title">Birthday Choco-gifts</div><div class="product-price">$80</div><button class="buy-btn">Buy now</button></div>
+                <div class="product-card"><img src="images/43e4d4a8-c99f-4234-ade2-cb90e5f45566 1.png" alt="Product 9"><div class="product-title">Pastry Slices</div><div class="product-price">$199</div><button class="buy-btn">Buy now</button></div>
+              </div>
+            </main>
+    </div>
+</div>
+  
+    <!-- Footer links section -->
+    <div class="footer-main">
+        <div class="footer-brand">
+          <div class="brand-circle">
+            <span class="brand-text">Bakery</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div>
+            <span>Customer service</span><br>
+            <a href="#">My Account</a><br>
+            <a href="#">Checkup</a><br>
+            <a href="#">FAQ</a><br>
+            <a href="#">Return</a>
+          </div>
+          <div>
+            <span>Company</span><br>
+            <a href="#">About us</a><br>
+            <a href="#">Blogs</a><br>
+            <a href="#">Contact us</a><br>
+            <a href="#">Career</a>
+          </div>
+          <div>
+            <span>Our information</span><br>
+            <a href="#">Privacy</a><br>
+            <a href="#">Terms & Condition</a><br>
+            <a href="#">Customer Feed back</a>
+          </div>
+          <div class="footer-contact">
+            <span>Mobile: 123–456–789</span><br>
+            <span>Email_Bakery@gmail.com</span><br>
+            <span>Address : 12, north city-001</span>
+            <div class="footer-social">
+              <a href="#" title="Whatsapp"><img src="whatsapp-icon.png" alt="Whatsapp"></a>
+              <a href="#" title="Call"><img src="call-icon.png" alt="Call"></a>
+              <a href="#" title="Instagram"><img src="instagram-icon.png" alt="Instagram"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+      <!-- Copyright -->
+      <div class="footer-copy">
+        <span>© 2025 Bakery. co. All rights reserved.</span><br>
+        <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+      </div>
+    </footer>
+    
+    
+  
+  
+  <script>
+  // script.js
+  // Call text blinks green and brown
+  const call = document.getElementById('callText');
+  let callIsGreen = true;
+  setInterval(() => {
+  if (callIsGreen) {
+  call.style.color = '#8d6b41'; // Brown
+  } else {
+  call.style.color = '#2ecc40'; // Green
+  }
+  callIsGreen = !callIsGreen;
+  }, 700);
+  
+  // Logo text blinks red and light brown
+  const logo = document.getElementById('logoText');
+  let logoIsRed = true;
+  setInterval(() => {
+  if (logoIsRed) {
+  logo.firstElementChild.style.color = '#fa5050'; // Red
+  } else {
+  logo.firstElementChild.style.color = '#daab82'; // Light brown
+  }
+  logoIsRed = !logoIsRed;
+  }, 850);
+  
+
+  
+  // price range output
+const priceSlider = document.getElementById('price');
+const priceValue = document.getElementById('priceValue');
+
+if (priceSlider && priceValue) {
+    priceSlider.addEventListener('input', () => {
+        priceValue.value = priceSlider.value;
+    });
+}
+
+// toggle sidebar and image
+const sidebar = document.getElementById('filterSidebar');
+const imageBox = document.getElementById('sidebarImage');
+const topToggle = document.getElementById('filterToggleTop');
+const headerToggle = document.querySelector('.filter-toggle');
+
+function toggleSidebar() {
+    if (!sidebar || !imageBox) return;
+    sidebar.classList.toggle('active');
+    imageBox.classList.toggle('hidden');
+}
+
+if (topToggle) {
+    topToggle.addEventListener('click', toggleSidebar);
+}
+
+if (headerToggle) {
+    headerToggle.addEventListener('click', toggleSidebar);
+}
+
+  
+  
+  </script>
+  </body>
+  </html>
+
+    
+

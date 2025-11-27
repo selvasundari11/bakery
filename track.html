@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Header Example</title>
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    .track-container {
+      max-width: 800px;
+      margin: 20px auto;
+      font-family: Arial, sans-serif;
+    }
+    .track-title {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+    .order-id {
+      text-align: center;
+      margin-bottom: 16px;
+      font-size: 1rem;
+      color: #333;
+    }
+  
+    .status-bar {
+      background-color: #d9b48a;
+      padding: 16px;
+      border-radius: 8px;
+    }
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      position: relative;
+      padding: 0 10px;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 5%;
+      right: 5%;
+      height: 4px;
+      background: #fff;
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+    .step {
+      position: relative;
+      text-align: center;
+      flex: 1;
+      z-index: 2;
+      padding: 0 4px;
+      min-width: 60px;
+    }
+    .step .icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      display: block;
+      margin: 0 auto 8px;
+      line-height: 24px;
+      font-size: 16px;
+      color: green;
+    }
+    .step.completed .icon {
+      background: #4caf50;
+      color: white;
+    }
+    .step .label {
+      font-size: 0.9rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .step .date {
+      font-size: 0.75rem;
+      color: #fff;
+    }
+  
+    /* Product / summary below */
+    .order-body {
+      margin-top: 24px;
+      padding: 16px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: #fff;
+    }
+    .product-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .product-row img {
+      width: 100px;
+      height: auto;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .product-info {
+      flex: 1;
+    }
+    .product-info .name {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .product-info .date {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    .product-info .price {
+      margin-top: 8px;
+      font-weight: bold;
+      color: green;
+    }
+  
+    @media (max-width: 600px) {
+      .steps {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .steps::before {
+        display: none;
+      }
+      .step {
+        flex: none;
+        margin-bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+    <div class="header-top">
+        <span class="promo">Free Deliver Above 999</span>
+        <span class="promo-center">Get 25%Off for first order</span>
+        <span class="call-blink" id="callText">Call-123-456-789</span>
+    </div>
+    <header class="main-header">
+        <div class="logo-blink" id="logoText">
+          <span>Bakery</span>
+        </div>
+        <div class="search-bar">
+          <input type="text" placeholder="Search product" />
+          <button>&#128269;</button>
+        </div>
+        <!-- <button class="register-btn" id="registerBtn">Register</button> -->
+        <div class="icon-set">
+          <div class="menu-container">
+            <button class="menu-toggle-button" aria-expanded="false">
+                <img src="images/pexels-cristian-rojas-8446838.png" alt="User Image/Account Icon">
+            </button>
+            
+            <div class="dropdown-menu">
+                <h3 class="menu-title">My Accounts</h3>
+                <hr class="menu-divider">
+                <ul class="menu-list">
+                    <li><a href="personal.html">Personal Information</a></li>
+                    <li><a href="downloadinvoice.html">My order</a></li>
+                    <li><a href="track.html">Tracking order</a></li>
+                    <li><a href="password.html">Password Manager</a></li>
+                    <li class="logout-item"><a href="logout.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+          <button title="Heart" onclick="window.location.href='heart.html'"><img src="images/heart.png" alt="Heart" /></button>
+          <button title="Add to Cart" onclick="window.location.href='buynow.html'"><img src="images/add to cart.png" alt="Cart" /></button>
+          <button title="Notifications" onclick="window.location.href='index.html'"><img src="images/notification.jpeg" alt="Notifications" /></button>
+        </div>
+      </header>
+      
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="category.html">Categories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="blog.html">Blog</a>
+        <a href="contactus.html">Contact us</a>
+    </nav>
+  
+  <div class="track-container">
+    <div class="track-title">Track Your Order</div>
+    <div class="order-id">Order Id: SJKD456FH</div>
+  
+    <div class="status-bar">
+      <div class="steps">
+        <div class="step completed">
+          <div class="icon">✓</div>
+          <div class="label">Order Placed</div>
+          <div class="date">28 June 2025<br/>11 AM</div>
+        </div>
+        <div class="step completed">
+          <div class="icon">✓</div>
+          <div class="label">Accepted</div>
+          <div class="date">28 June 2025<br/>11:15 AM</div>
+        </div>
+        <div class="step">
+          <div class="icon">○</div>
+          <div class="label">In Progress</div>
+          <div class="date">Expected<br/>28 June 2025</div>
+        </div>
+        <div class="step">
+          <div class="icon">○</div>
+          <div class="label">On The Way</div>
+          <div class="date">Expected<br/>28 June 2025</div>
+        </div>
+        <div class="step">
+          <div class="icon">○</div>
+          <div class="label">Delivered</div>
+          <div class="date">Expected<br/>28 June 2025</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="order-body">
+      <div class="product-row">
+        <img src="images/0016ebb8-d67c-4e97-88ae-fefa8abda763 1.png" alt="Product image"/>
+        <div class="product-info">
+          <div class="name">Birthday Browny Mac</div>
+          <div class="date">22 August 2025</div>
+          <div class="price">₹ 850</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+            <!-- Footer links section -->
+            <div class="footer-main">
+              <div class="footer-brand">
+                <div class="brand-circle">
+                  <span class="brand-text">Bakery</span>
+                </div>
+              </div>
+              <div class="footer-links">
+                <div>
+                  <span>Customer service</span><br>
+                  <a href="#">My Account</a><br>
+                  <a href="#">Checkup</a><br>
+                  <a href="#">FAQ</a><br>
+                  <a href="#">Return</a>
+                </div>
+                <div>
+                  <span>Company</span><br>
+                  <a href="#">About us</a><br>
+                  <a href="#">Blogs</a><br>
+                  <a href="#">Contact us</a><br>
+                  <a href="#">Career</a>
+                </div>
+                <div>
+                  <span>Our information</span><br>
+                  <a href="#">Privacy</a><br>
+                  <a href="#">Terms & Condition</a><br>
+                  <a href="#">Customer Feed back</a>
+                </div>
+                <div class="footer-contact">
+                  <span>Mobile: 123–456–789</span><br>
+                  <span>Email_Bakery@gmail.com</span><br>
+                  <span>Address : 12, north city-001</span>
+                  <div class="footer-social">
+                    <a href="#" title="Whatsapp"><img src="whatsapp-icon.png" alt="Whatsapp"></a>
+                    <a href="#" title="Call"><img src="call-icon.png" alt="Call"></a>
+                    <a href="#" title="Instagram"><img src="instagram-icon.png" alt="Instagram"></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          
+            <!-- Copyright -->
+            <div class="footer-copy">
+              <span>© 2025 Bakery. co. All rights reserved.</span><br>
+              <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+            </div>
+          </footer>
+          
+          
+      
+      
+    <script>
+        // script.js
+// Call text blinks green and brown
+const call = document.getElementById('callText');
+let callIsGreen = true;
+setInterval(() => {
+    if (callIsGreen) {
+        call.style.color = '#8d6b41'; // Brown
+    } else {
+        call.style.color = '#2ecc40'; // Green
+    }
+    callIsGreen = !callIsGreen;
+}, 700);
+
+// Logo text blinks red and light brown
+const logo = document.getElementById('logoText');
+let logoIsRed = true;
+setInterval(() => {
+    if (logoIsRed) {
+        logo.firstElementChild.style.color = '#fa5050'; // Red
+    } else {
+        logo.firstElementChild.style.color = '#daab82'; // Light brown
+    }
+    logoIsRed = !logoIsRed;
+}, 850);
+
+</script>
+</body>
+</html>

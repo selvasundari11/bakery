@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Header Example</title>
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    .gallery-section {
+        max-width: 1100px;
+        margin: 40px auto;
+        text-align: center;
+        padding: 0 15px;
+      }
+      
+      .gallery-section h2 {
+        font-size: 26px;
+        margin-bottom: 5px;
+      }
+      
+      .gallery-section h3 {
+        font-size: 16px;
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+      
+      .gallery-section p {
+        font-size: 14px;
+        max-width: 600px;
+        margin: 0 auto 30px;
+        line-height: 1.5;
+      }
+      
+      /* 4 images per row on desktop, responsive grid [web:12][web:19] */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+      
+      /* blink animation on each image [web:3][web:5] */
+      .gallery-item {
+        overflow: hidden;
+        border-radius: 8px;
+        animation: blink 1.4s linear infinite;
+      }
+      
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+      
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.2; }
+      }
+      
+      /* tablet: 2 per row */
+      @media (max-width: 900px) {
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      
+      /* mobile: 1 per row */
+      @media (max-width: 500px) {
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ===== SECTION 1 : hero slider (forward & reverse slide) ===== */
+/* container */
+/* FIXED HERO SLIDER STYLES */
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 260px;  /* FIXED: Explicit height required */
+  overflow: hidden;
+}
+
+.hero-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 500%;  /* FIXED: 5x container width for 5 images */
+  height: 300%;  /* FIXED: Full container height */
+  display: flex;
+  gap: 0;
+  z-index: 1;   /* FIXED: Behind fixed image */
+  animation: slideX 12s linear infinite alternate;
+}
+
+.hero-track img {
+  flex: 0 0 20%;  /* Each image = 20% of track (100%/5) */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-fixed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;    /* FIXED: In front of track */
+}
+
+.hero-fixed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85; /* FIXED: Slight transparency to see sliding images */
+}
+
+/* FIXED: Proper back-and-forth animation */
+@keyframes slideX {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-80%); }  /* FIXED: Show 4/5 images */
+}
+
+/* Responsive height adjustment */
+@media (max-width: 550px) {
+  .hero-slider { height: 200px; }
+}
+
+  
+  /* ===== SECTION 2 : 4‑per‑row responsive products ===== */
+  .products {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 15px;
+  }
+  
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+  }
+  
+  .product img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 10px;
+  }
+  
+  .product h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  
+  .product p {
+    font-size: 13px;
+    color: #555;
+  }
+  
+  /* tablet: 2 cards per row [web:17][web:20] */
+  @media (max-width: 900px) {
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  /* mobile: 1 card per row */
+  @media (max-width: 550px) {
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .hero-slider {
+      max-height: 200px;
+    }
+  }
+  
+    </style>
+  </head>
+  <body>
+      <div class="header-top">
+          <span class="promo">Free Deliver Above 999</span>
+          <span class="promo-center">Get 25%Off for first order</span>
+          <span class="call-blink" id="callText">Call-123-456-789</span>
+      </div>
+      <header class="main-header">
+          <div class="logo-blink" id="logoText">
+            <span>Bakery</span>
+          </div>
+          <div class="search-bar">
+            <input type="text" placeholder="Search product" />
+            <button>&#128269;</button>
+          </div>
+          <div class="icon-set" >
+            <div class="menu-container">
+              <button class="menu-toggle-button" aria-expanded="false">
+                  <img src="images/pexels-cristian-rojas-8446838.png" alt="User Image/Account Icon">
+              </button>
+              
+              <div class="dropdown-menu">
+                  <h3 class="menu-title">My Accounts</h3>
+                  <hr class="menu-divider">
+                  <ul class="menu-list">
+                      <li><a href="personal.html">Personal Information</a></li>
+                      <li><a href="downloadinvoice.html">My order</a></li>
+                      <li><a href="track.html">Tracking order</a></li>
+                      <li><a href="password.html">Password Manager</a></li>
+                      <li class="logout-item"><a href="logout.html">Logout</a></li>
+                  </ul>
+              </div>
+          </div>
+            <button title="Heart" onclick="window.location.href='heart.html'"><img src="images/heart.png" alt="Heart" /></button>
+            <button title="Add to Cart" onclick="window.location.href='buynow.html'"><img src="images/add to cart.png" alt="Cart" /></button>
+            <button title="Notifications" onclick="window.location.href='index.html'"><img src="images/notification.jpeg" alt="Notifications" /></button>
+          </div>
+        </header>
+        
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="category.html">Categories</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="blog.html">Blog</a>
+          <a href="contactus.html">Contact us</a>
+      </nav>
+
+    <section class="gallery-section">
+        <h2>Gallery</h2>
+        <h3>Our delicious creation</h3>
+        <p>From artisan breads to decadent pastries, each item is crafted with love and the finest ingredients.</p>
+      
+        <div class="gallery-grid">
+          <div class="gallery-item"><img src="images/A well-known protein called gluten, which is part… 3.png" alt="Bread" /></div>
+          <div class="gallery-item"><img src="images/Delicious buttery croissant pastry baked breakfast… 4.png" alt="Croissant" /></div>
+          <div class="gallery-item"><img src="images/b49cf448-4950-4826-b46a-a27691d927c8 1.png" alt="Cake" /></div>
+          <div class="gallery-item"><img src="images/Spandauer is the most classic of all Danish… 1.png" alt="Pastry" /></div>
+        </div>
+      </section>
+      
+      <!-- SECTION 1 : hero slider (1 fixed + 5 sliding behind) -->
+<section class="hero-slider">
+    
+  
+    <!-- sliding images in background -->
+    <div class="hero-track">
+      <img src="images/Délicieux gâteau d'anniversaire avec bougies… (1) 2.png" alt="Slide 1" />
+      <img src="images/bdf507ec-3b3e-401b-809f-f6208aca79c8 2.png" alt="Slide 2" />
+      <img src="images/0d78430b-8a78-4ec5-bde9-79851bef9a29 1.png" alt="Slide 3" />
+      <img src="images/2c689872-47fd-437c-8b5c-de6d669d40ae 1.png" alt="Slide 4" />
+      <img src="images/5a992a0e-6755-41f9-ba80-6cff07eada94 1.png" alt="Slide 5" />
+    </div>
+  </section>
+  
+  <!-- SECTION 2 : 4‑per‑row products (responsive) -->
+  <section class="products">
+    <div class="products-grid">
+      <article class="product">
+        <img src="images/b49cf448-4950-4826-b46a-a27691d927c8 1.png" alt="Decadent Chocolate Cake" />
+        <h3>Decadent Chocolate Cake</h3>
+        <p>Rich chocolate layers with smooth ganache frosting.</p>
+      </article>
+      <article class="product">
+        <img src="images/Spandauer is the most classic of all Danish… 1.png" alt="Buttery Croissants" />
+        <h3>Buttery Croissants</h3>
+        <p>Flaky, buttery pastries baked fresh every morning.</p>
+      </article>
+      <article class="product">
+        <img src="images/Delicious buttery croissant pastry baked breakfast… 4.png" alt="Artisan Sourdough" />
+        <h3>Artisan Sourdough</h3>
+        <p>Traditional sourdough with a perfect crust and tangy flavor.</p>
+      </article>
+      <article class="product">
+        <img src="images/Frame 427318938.png" alt="Artisan Bagels" />
+        <h3>Artisan Bagels</h3>
+        <p>Hand‑rolled bagels with various toppings and fillings.</p>
+      </article>
+    </div>
+  </section>
+  
+            <!-- Footer links section -->
+            <div class="footer-main">
+              <div class="footer-brand">
+                <div class="brand-circle">
+                  <span class="brand-text">Bakery</span>
+                </div>
+              </div>
+              <div class="footer-links">
+                <div>
+                  <span>Customer service</span><br>
+                  <a href="#">My Account</a><br>
+                  <a href="#">Checkup</a><br>
+                  <a href="#">FAQ</a><br>
+                  <a href="#">Return</a>
+                </div>
+                <div>
+                  <span>Company</span><br>
+                  <a href="#">About us</a><br>
+                  <a href="#">Blogs</a><br>
+                  <a href="#">Contact us</a><br>
+                  <a href="#">Career</a>
+                </div>
+                <div>
+                  <span>Our information</span><br>
+                  <a href="#">Privacy</a><br>
+                  <a href="#">Terms & Condition</a><br>
+                  <a href="#">Customer Feed back</a>
+                </div>
+                <div class="footer-contact">
+                  <span>Mobile: 123–456–789</span><br>
+                  <span>Email_Bakery@gmail.com</span><br>
+                  <span>Address : 12, north city-001</span>
+                  <div class="footer-social">
+                    <a href="#" title="Whatsapp"><img src="whatsapp-icon.png" alt="Whatsapp"></a>
+                    <a href="#" title="Call"><img src="call-icon.png" alt="Call"></a>
+                    <a href="#" title="Instagram"><img src="instagram-icon.png" alt="Instagram"></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          
+            <!-- Copyright -->
+            <div class="footer-copy">
+              <span>© 2025 Bakery. co. All rights reserved.</span><br>
+              <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+            </div>
+          </footer>
+          
+          
+      
+      
+    <script>
+        // script.js
+// Call text blinks green and brown
+const call = document.getElementById('callText');
+let callIsGreen = true;
+setInterval(() => {
+    if (callIsGreen) {
+        call.style.color = '#8d6b41'; // Brown
+    } else {
+        call.style.color = '#2ecc40'; // Green
+    }
+    callIsGreen = !callIsGreen;
+}, 700);
+
+// Logo text blinks red and light brown
+const logo = document.getElementById('logoText');
+let logoIsRed = true;
+setInterval(() => {
+    if (logoIsRed) {
+        logo.firstElementChild.style.color = '#fa5050'; // Red
+    } else {
+        logo.firstElementChild.style.color = '#daab82'; // Light brown
+    }
+    logoIsRed = !logoIsRed;
+}, 850);
+
+
+
+
+  
+
+    </script>
+</body>
+</html>
+  
+  
+
+  
+  
+ 
+  

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Header Example</title>
+    <link rel="stylesheet" href="css/styles.css">
+<!-- CSS: Responsive Checkout Section -->
+<style>
+    body {
+      background: #faecf4;
+      font-family: 'Nunito', Arial, sans-serif;
+    }
+    .checkout-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    
+    .billing-form {
+      flex: 2;
+      min-width: 300px;
+      background: #e1c39b;
+      border-radius: 12px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+      padding: 1.3rem 1rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .billing-form h4 {
+      margin-top: 0; margin-bottom: 1.1rem;
+      font-size: 1.17rem;
+      font-weight: 700;
+    }
+    
+    .row {
+      display: flex;
+      gap: 1.2rem;
+    }
+    
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+    
+    .input-group label {
+      font-weight: 500;
+      margin-bottom: 0.15rem;
+    }
+    .input-group input,
+    .input-group select {
+      padding: 0.7rem 1rem;
+      font-size: 1rem;
+      border: 1px solid #d9d9d9;
+      border-radius: 7px;
+      margin-bottom: 0.18rem;
+      background: #fff;
+    }
+    
+    .delivery-address-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-start;
+      margin-top: 1.3rem;
+    }
+    
+    .address-btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      background: #fff;
+      color: #222;
+      border: none;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.07);
+      transition: background 0.18s;
+    }
+    .address-btn:hover {
+      background: #f8f3e8;
+    }
+    
+    .order-summary-card {
+      flex: 1;
+      min-width: 230px;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 1.3rem 1rem 1.6rem;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    }
+    
+    .order-summary-card h4 {margin-bottom: 1rem;}
+    
+    .summary-list div {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-top: 1rem;
+      font-size: 1.11rem;
+    }
+    .highlight { color: #3dbe7e; font-weight: 650;}
+    
+    .pay-btn {
+      width: 100%;
+      margin-top: 1.1rem;
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 0.7rem;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    
+    @media (max-width: 750px) {
+      .checkout-container { flex-direction: column; gap: 1.1rem; }
+      .billing-form, .order-summary-card { min-width: unset; width: 100%; }
+      .row { flex-direction: column; gap: 0.2rem; }
+    }
+    </style>
+  </head>
+  <body>
+      <div class="header-top">
+          <span class="promo">Free Deliver Above 999</span>
+          <span class="promo-center">Get 25%Off for first order</span>
+          <span class="call-blink" id="callText">Call-123-456-789</span>
+      </div>
+      <header class="main-header">
+          <div class="logo-blink" id="logoText">
+            <span>Bakery</span>
+          </div>
+          <div class="search-bar">
+            <input type="text" placeholder="Search product" />
+            <button>&#128269;</button>
+          </div>
+          
+          <div class="icon-set" >
+            <div class="menu-container">
+              <button class="menu-toggle-button" aria-expanded="false">
+                  <img src="images/pexels-cristian-rojas-8446838.png" alt="User Image/Account Icon">
+              </button>
+              
+              <div class="dropdown-menu">
+                  <h3 class="menu-title">My Accounts</h3>
+                  <hr class="menu-divider">
+                  <ul class="menu-list">
+                      <li><a href="personal.html">Personal Information</a></li>
+                      <li><a href="downloadinvoice.html">My order</a></li>
+                      <li><a href="track.html">Tracking order</a></li>
+                      <li><a href="password.html">Password Manager</a></li>
+                      <li class="logout-item"><a href="logout.html">Logout</a></li>
+                  </ul>
+              </div>
+          </div>
+            <button title="Heart" onclick="window.location.href='heart.html'"><img src="images/heart.png" alt="Heart" /></button>
+            <button title="Add to Cart" onclick="window.location.href='buynow.html'"><img src="images/add to cart.png" alt="Cart" /></button>
+            <button title="Notifications" onclick="window.location.href='index.html'"><img src="images/notification.jpeg" alt="Notifications" /></button>
+          </div>
+        </header>
+        
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="category.html">Categories</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="blog.html">Blog</a>
+          <a href="contactus.html">Contact us</a>
+      </nav>
+    <div class="checkout-container">
+        <!-- Billing Details Form -->
+        <form class="billing-form">
+          <h4>Billing Details</h4>
+          <div class="row">
+            <div class="input-group">
+              <label>First Name*</label>
+              <input type="text" placeholder="Ex. John" required />
+            </div>
+            <div class="input-group">
+              <label>Last Name*</label>
+              <input type="text" placeholder="Ex. Doe" required />
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Country*</label>
+            <select required>
+              <option value="">Select Country</option>
+              <option value="IN">India</option>
+              <option value="KW">Kuwait</option>
+              <!-- add more countries -->
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Street Address*</label>
+            <input type="text" placeholder="Enter Street Address" required />
+          </div>
+          <div class="input-group">
+            <label>City*</label>
+            <select required>
+              <option value="">Select City</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Kuwait City">Kuwait City</option>
+              <!-- add more cities -->
+            </select>
+          </div>
+          <div class="input-group">
+            <label>State*</label>
+            <select required>
+              <option value="">Select State</option>
+              <option value="MH">Maharashtra</option>
+              <option value="Farwaniyah">Farwaniyah</option>
+              <!-- add more states -->
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Zip Code*</label>
+            <select required>
+              <option value="">Select Zipcode</option>
+              <option value="123456">123456</option>
+              <option value="999999">999999</option>
+              <!-- add more zipcodes -->
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Phone*</label>
+            <input type="tel" placeholder="Enter Phone number" required />
+          </div>
+          <div class="input-group">
+            <label>E-Mail*</label>
+            <input type="email" placeholder="Enter E-mail Id" required />
+          </div>
+      
+          <div class="delivery-address-row">
+            <button type="button" class="address-btn" onclick="setDelivery('other')">Use a different billing address</button>
+            <button type="button" class="address-btn" onclick="setDelivery('same')">Same as shipping address</button>
+          </div>
+        </form>
+      
+        <!-- Order Summary -->
+        <div class="order-summary-card">
+          <h4>Order Summary</h4>
+          <div class="summary-list">
+            <div><span>Items</span><span>1</span></div>
+            <div><span>Subtotal</span><span>Rs.1000</span></div>
+            <div><span>Shipping</span><span>Rs.0.0</span></div>
+            <div><span>Taxes</span><span>Rs.0.0</span></div>
+            <div><span>Coupen Discount</span><span>Rs.150</span></div>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span class="highlight">₹850</span>
+          </div>
+          <button class="pay-btn" onclick="window.location.href='proceed to pay.html'">Proceed to pay</button>
+        </div>
+      </div>
+      
+            <!-- Footer links section -->
+            <div class="footer-main">
+              <div class="footer-brand">
+                <div class="brand-circle">
+                  <span class="brand-text">Bakery</span>
+                </div>
+              </div>
+              <div class="footer-links">
+                <div>
+                  <span>Customer service</span><br>
+                  <a href="#">My Account</a><br>
+                  <a href="#">Checkup</a><br>
+                  <a href="#">FAQ</a><br>
+                  <a href="#">Return</a>
+                </div>
+                <div>
+                  <span>Company</span><br>
+                  <a href="#">About us</a><br>
+                  <a href="#">Blogs</a><br>
+                  <a href="#">Contact us</a><br>
+                  <a href="#">Career</a>
+                </div>
+                <div>
+                  <span>Our information</span><br>
+                  <a href="#">Privacy</a><br>
+                  <a href="#">Terms & Condition</a><br>
+                  <a href="#">Customer Feed back</a>
+                </div>
+                <div class="footer-contact">
+                  <span>Mobile: 123–456–789</span><br>
+                  <span>Email_Bakery@gmail.com</span><br>
+                  <span>Address : 12, north city-001</span>
+                  <div class="footer-social">
+                    <a href="#" title="Whatsapp"><img src="whatsapp-icon.png" alt="Whatsapp"></a>
+                    <a href="#" title="Call"><img src="call-icon.png" alt="Call"></a>
+                    <a href="#" title="Instagram"><img src="instagram-icon.png" alt="Instagram"></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          
+            <!-- Copyright -->
+            <div class="footer-copy">
+              <span>© 2025 Bakery. co. All rights reserved.</span><br>
+              <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+            </div>
+          </footer>
+          
+          
+      
+      
+    <script>
+        // script.js
+// Call text blinks green and brown
+const call = document.getElementById('callText');
+let callIsGreen = true;
+setInterval(() => {
+    if (callIsGreen) {
+        call.style.color = '#8d6b41'; // Brown
+    } else {
+        call.style.color = '#2ecc40'; // Green
+    }
+    callIsGreen = !callIsGreen;
+}, 700);
+
+// Logo text blinks red and light brown
+const logo = document.getElementById('logoText');
+let logoIsRed = true;
+setInterval(() => {
+    if (logoIsRed) {
+        logo.firstElementChild.style.color = '#fa5050'; // Red
+    } else {
+        logo.firstElementChild.style.color = '#daab82'; // Light brown
+    }
+    logoIsRed = !logoIsRed;
+}, 850);
+
+
+      
+function setDelivery(type) {
+  if (type === "other") {
+    alert("You selected: Use a different billing address");
+    // Expand/activate billing address section as needed
+  } else {
+    alert("Delivery address set as shipping address");
+    // Collapse/hide billing address section as needed
+  }
+}
+
+
+  
+
+    </script>
+</body>
+</html>
+      
+

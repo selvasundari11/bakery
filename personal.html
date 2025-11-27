@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Header Example</title>
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    /* --- General Page Styles --- */
+.account-page-container {
+    background-color: #fcebeb; /* Light pink background */
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.page-title {
+    font-size: 1.8em;
+    font-weight: normal;
+    color: #000;
+    margin-bottom: 25px;
+}
+
+.content-wrapper {
+    display: flex;
+    gap: 40px; /* Space between the nav and the form */
+    width: 90%; /* Adjust as needed */
+    max-width: 900px;
+}
+
+
+/* --- Navigation Panel Styles (Left Side) --- */
+.account-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Space between buttons */
+    width: 250px;
+    flex-shrink: 0; /* Prevents navigation from shrinking */
+}
+
+.nav-button {
+    text-align: left;
+    padding: 15px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px; /* Rounded corners for the buttons */
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+/* Tan (Inactive) Button Style */
+.nav-button {
+    background-color: #e0c8a8; /* Tan color */
+    color: #000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-button:hover:not(.active) {
+    background-color: #d1b896;
+}
+
+/* Black (Active) Button Style */
+.nav-button.active {
+    background-color: #000;
+    color: #fff;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+/* --- Form Styles (Right Side) --- */
+.account-form {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.input-group.full-width {
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 0.9em;
+    color: #000;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    border-color: #000;
+    box-shadow: 0 0 0 1px #000;
+}
+
+/* --- Update Button Style --- */
+.update-button {
+    align-self: flex-start; /* Aligns the button to the left */
+    margin-top: 10px;
+    padding: 12px 35px;
+    font-size: 1em;
+    border: none;
+    border-radius: 8px;
+    background-color: #e0c8a8; /* Matching tan color */
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s;
+}
+
+.update-button:hover {
+    background-color: #d1b896;
+}
+</style>
+</head>
+<body>
+    <div class="header-top">
+        <span class="promo">Free Deliver Above 999</span>
+        <span class="promo-center">Get 25%Off for first order</span>
+        <span class="call-blink" id="callText">Call-123-456-789</span>
+    </div>
+    <header class="main-header">
+        <div class="logo-blink" id="logoText">
+          <span>Bakery</span>
+        </div>
+        <div class="search-bar">
+          <input type="text" placeholder="Search product" />
+          <button>&#128269;</button>
+        </div>
+        
+        <div class="icon-set" >
+          <div class="menu-container">
+            <button class="menu-toggle-button" aria-expanded="false">
+                <img src="images/pexels-cristian-rojas-8446838.png" alt="User Image/Account Icon">
+            </button>
+            
+            <div class="dropdown-menu">
+                <h3 class="menu-title">My Accounts</h3>
+                <hr class="menu-divider">
+                <ul class="menu-list">
+                    <li><a href="personal.html">Personal Information</a></li>
+                    <li><a href="downloadinvoice.html">My order</a></li>
+                    <li><a href="track.html">Tracking order</a></li>
+                    <li><a href="password.html">Password Manager</a></li>
+                    <li class="logout-item"><a href="logout.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+          <button title="Heart" onclick="window.location.href='heart.html'"><img src="images/heart.png" alt="Heart" /></button>
+          <button title="Add to Cart" onclick="window.location.href='buynow.html'"><img src="images/add to cart.png" alt="Cart" /></button>
+          <button title="Notifications" onclick="window.location.href='index.html'"><img src="images/notification.jpeg" alt="Notifications" /></button>
+        </div>
+      </header>
+      
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="category.html">Categories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="blog.html">Blog</a>
+        <a href="contactus.html">Contact us</a>
+    </nav>
+<div class="account-page-container">
+    <h2 class="page-title">My Account</h2>
+
+    <div class="content-wrapper">
+        <div class="account-nav">
+            <button class="nav-button active">Personal Information</button>
+            
+            <button class="nav-button">My Order</button>
+            <button class="nav-button">Password Manager</button>
+            <button class="nav-button logout">Logout</button>
+        </div>
+
+        <form class="account-form">
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName">
+                </div>
+                <div class="input-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName">
+                </div>
+            </div>
+
+            <div class="input-group full-width">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email">
+            </div>
+
+            <div class="input-group full-width">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+
+            <div class="input-group full-width">
+                <label for="gender">Gender</label>
+                <input type="text" id="gender" name="gender" placeholder="Select Gender">
+            </div>
+
+            <button type="submit" class="update-button">Update Change</button>
+        </form>
+    </div>
+</div>
+
+            <!-- Footer links section -->
+            <div class="footer-main">
+                <div class="footer-brand">
+                  <div class="brand-circle">
+                    <span class="brand-text">Bakery</span>
+                  </div>
+                </div>
+                <div class="footer-links">
+                  <div>
+                    <span>Customer service</span><br>
+                    <a href="#">My Account</a><br>
+                    <a href="#">Checkup</a><br>
+                    <a href="#">FAQ</a><br>
+                    <a href="#">Return</a>
+                  </div>
+                  <div>
+                    <span>Company</span><br>
+                    <a href="#">About us</a><br>
+                    <a href="#">Blogs</a><br>
+                    <a href="#">Contact us</a><br>
+                    <a href="#">Career</a>
+                  </div>
+                  <div>
+                    <span>Our information</span><br>
+                    <a href="#">Privacy</a><br>
+                    <a href="#">Terms & Condition</a><br>
+                    <a href="#">Customer Feed back</a>
+                  </div>
+                  <div class="footer-contact">
+                    <span>Mobile: 123–456–789</span><br>
+                    <span>Email_Bakery@gmail.com</span><br>
+                    <span>Address : 12, north city-001</span>
+                    <div class="footer-social">
+                      <a href="#" title="Whatsapp"><img src="whatsapp-icon.png" alt="Whatsapp"></a>
+                      <a href="#" title="Call"><img src="call-icon.png" alt="Call"></a>
+                      <a href="#" title="Instagram"><img src="instagram-icon.png" alt="Instagram"></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            
+              <!-- Copyright -->
+              <div class="footer-copy">
+                <span>© 2025 Bakery. co. All rights reserved.</span><br>
+                <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+              </div>
+            </footer>
+            
+            
+        
+        
+      <script>
+          // script.js
+  // Call text blinks green and brown
+  const call = document.getElementById('callText');
+  let callIsGreen = true;
+  setInterval(() => {
+      if (callIsGreen) {
+          call.style.color = '#8d6b41'; // Brown
+      } else {
+          call.style.color = '#2ecc40'; // Green
+      }
+      callIsGreen = !callIsGreen;
+  }, 700);
+  
+  // Logo text blinks red and light brown
+  const logo = document.getElementById('logoText');
+  let logoIsRed = true;
+  setInterval(() => {
+      if (logoIsRed) {
+          logo.firstElementChild.style.color = '#fa5050'; // Red
+      } else {
+          logo.firstElementChild.style.color = '#daab82'; // Light brown
+      }
+      logoIsRed = !logoIsRed;
+  }, 850);
+  
+
+  
+  
+    
+  
+      </script>
+  </body>
+  </html>

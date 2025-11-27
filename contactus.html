@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Header Example</title>
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    /* Container */
+    .contact-container {
+        width: 100%;
+        max-width: 1100px;
+        margin: auto;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+    
+    /* Hero Image */
+    .contact-hero img {
+        width: 100%;
+        height: 50%;
+        border-radius: 8px;
+    }
+    .contact-grid {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .contact-item {
+        flex: 1 1 250px;
+        background: #f8f8f8;
+        padding: 15px;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    /* Icon container */
+    .icon-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 5px;
+    }
+    
+    /* Icons */
+    .icon-box img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+    }
+    
+    /* Social icons (Instagram + Facebook) */
+    .social-icons img {
+        width: 30px;
+        height: 30px;
+    }
+    
+    
+    /* Text content */
+    .contact-content {
+        padding: 20px;
+    }
+    
+    .contact-content h2 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+    
+    .subtext {
+        font-size: 1rem;
+        margin-bottom: 10px;
+        color: #444;
+    }
+    
+    .description {
+        font-size: 0.95rem;
+        margin-bottom: 25px;
+        color: #555;
+    }
+    
+    /* Contact info grid */
+    .contact-grid {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .contact-item {
+        flex: 1 1 250px;
+        background: #f8f8f8;
+        padding: 15px;
+        border-radius: 8px;
+    }
+    
+    .contact-item h3 {
+        margin-bottom: 5px;
+        font-size: 1.1rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 700px) {
+        .contact-content h2 {
+            font-size: 1.5rem;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="header-top">
+        <span class="promo">Free Deliver Above 999</span>
+        <span class="promo-center">Get 25%Off for first order</span>
+        <span class="call-blink" id="callText">Call-123-456-789</span>
+    </div>
+    <header class="main-header">
+        <div class="logo-blink" id="logoText">
+          <span>Bakery</span>
+        </div>
+        <div class="search-bar">
+          <input type="text" placeholder="Search product" />
+          <button>&#128269;</button>
+        </div>
+       
+        <div class="icon-set" >
+          <div class="menu-container">
+            <button class="menu-toggle-button" aria-expanded="false">
+                <img src="images/pexels-cristian-rojas-8446838.png" alt="User Image/Account Icon">
+            </button>
+            
+            <div class="dropdown-menu">
+                <h3 class="menu-title">My Accounts</h3>
+                <hr class="menu-divider">
+                <ul class="menu-list">
+                    <li><a href="personal.html">Personal Information</a></li>
+                    <li><a href="downloadinvoice.html">My order</a></li>
+                    <li><a href="track.html">Tracking order</a></li>
+                    <li><a href="password.html">Password Manager</a></li>
+                    <li class="logout-item"><a href="logout.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+          <button title="Heart" onclick="window.location.href='heart.html'"><img src="images/heart.png" alt="Heart" /></button>
+          <button title="Add to Cart" onclick="window.location.href='buynow.html'"><img src="images/add to cart.png" alt="Cart" /></button>
+          <button title="Notifications" onclick="window.location.href='index.html'"><img src="images/notification.jpeg" alt="Notifications" /></button>
+        </div>
+      </header>
+      
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="category.html">Categories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="blog.html">Blog</a>
+        <a href="contactus.html">Contact us</a>
+    </nav>
+<section class="contact-container">
+
+    <!-- Top Image / Banner -->
+    <div class="contact-hero">
+        <img src="images/19c3ed39-b147-4e02-bd84-ea0030d60dfe 5.png" alt="Customer service team">
+    </div>
+
+    <!-- Content Area -->
+    <section class="contact-content">
+        <h2>We’re here to help your BAKERY ITEMS</h2>
+
+        <p class="subtext">
+            Have questions about our products, orders, or PACKAGE advice? Our team is happy to assist you.
+        </p>
+
+        <p class="description">
+            Our team is always ready to assist you. Whether you're looking for course recommendations,
+            facing technical issues, or simply want to share your thoughts — we'd love to hear from you.
+        </p>
+
+        <!-- Contact Info -->
+     
+
+            <div class="contact-grid">
+
+                <!-- Address -->
+                <div class="contact-item">
+                    <div class="icon-box">
+                        <img src="images/2fa0679e-6be3-4d73-b9a1-ae61c310b39c-removebg-preview 3.png" alt="address icon">
+                    </div>
+                    <h3>Address:</h3>
+                    <p>123 Creative Learn Street, Roman City, TX 54321</p>
+                </div>
+            
+                <!-- Phone -->
+                <div class="contact-item">
+                    <div class="icon-box">
+                        <img src="images/ade339da-d7c8-4b84-b66d-e46d3360e38b-removebg-preview 2.png" alt="phone icon">
+                    </div>
+                    <h3>Phone:</h3>
+                    <p>+1 234 567 890</p>
+                </div>
+            
+                <!-- Follow Us -->
+                <div class="contact-item">
+                    <div class="icon-box social-icons">
+                        <img src="images/contact.png" alt="instagram icon">
+                       
+                    </div>
+                    <h3>Follow Us:</h3>
+                    <p>Instagram , Facebook</p>
+                </div>
+            
+            </div>
+            </section>
+            
+            <!-- Footer links section -->
+            <div class="footer-main">
+                <div class="footer-brand">
+                  <div class="brand-circle">
+                    <span class="brand-text">Bakery</span>
+                  </div>
+                </div>
+                <div class="footer-links">
+                  <div>
+                    <span>Customer service</span><br>
+                    <a href="#">My Account</a><br>
+                    <a href="#">Checkup</a><br>
+                    <a href="#">FAQ</a><br>
+                    <a href="#">Return</a>
+                  </div>
+                  <div>
+                    <span>Company</span><br>
+                    <a href="#">About us</a><br>
+                    <a href="#">Blogs</a><br>
+                    <a href="#">Contact us</a><br>
+                    <a href="#">Career</a>
+                  </div>
+                  <div>
+                    <span>Our information</span><br>
+                    <a href="#">Privacy</a><br>
+                    <a href="#">Terms & Condition</a><br>
+                    <a href="#">Customer Feed back</a>
+                  </div>
+                  <div class="footer-contact">
+                    <span>Mobile: 123–456–789</span><br>
+                    <span>Email_Bakery@gmail.com</span><br>
+                    <span>Address : 12, north city-001</span>
+                    <div class="footer-social">
+                      <a href="#" title="Whatsapp"><img src="whatsapp-icon.png" alt="Whatsapp"></a>
+                      <a href="#" title="Call"><img src="call-icon.png" alt="Call"></a>
+                      <a href="#" title="Instagram"><img src="instagram-icon.png" alt="Instagram"></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            
+              <!-- Copyright -->
+              <div class="footer-copy">
+                <span>© 2025 Bakery. co. All rights reserved.</span><br>
+                <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+              </div>
+            </footer>
+            
+            
+        
+        
+      <script>
+          // script.js
+  // Call text blinks green and brown
+  const call = document.getElementById('callText');
+  let callIsGreen = true;
+  setInterval(() => {
+      if (callIsGreen) {
+          call.style.color = '#8d6b41'; // Brown
+      } else {
+          call.style.color = '#2ecc40'; // Green
+      }
+      callIsGreen = !callIsGreen;
+  }, 700);
+  
+  // Logo text blinks red and light brown
+  const logo = document.getElementById('logoText');
+  let logoIsRed = true;
+  setInterval(() => {
+      if (logoIsRed) {
+          logo.firstElementChild.style.color = '#fa5050'; // Red
+      } else {
+          logo.firstElementChild.style.color = '#daab82'; // Light brown
+      }
+      logoIsRed = !logoIsRed;
+  }, 850);
+  
+
+  
+  
+    
+  
+      </script>
+  </body>
+  </html>
+
+

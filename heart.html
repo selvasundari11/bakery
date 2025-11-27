@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Header Example</title>
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+/* Variables for colors and spacing */
+:root {
+    --bg-color: #fcebeb; /* Light pink background */
+    --header-bg-color: #dcbca3; /* Tan/beige header color */
+    --button-color: #dcbca3; /* Tan/beige button color */
+    --text-color: #000;
+    --in-stock-color: #008000; /* Green for InStock */
+    --clear-wishlist-color: #ff0000; /* Red for Clear Wishlist */
+    --border-radius: 5px;
+}
+
+.wishlist-container {
+    padding: 20px;
+    background-color: var(--bg-color);
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+/* --- Table Styling --- */
+.wishlist-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+.wishlist-table thead th {
+    background-color: var(--header-bg-color);
+    padding: 15px 10px;
+    font-weight: 500;
+    text-align: left;
+    color: var(--text-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.wishlist-table tbody tr {
+    border-bottom: 1px solid #eee;
+}
+
+.wishlist-table tbody td {
+    padding: 15px 10px;
+    vertical-align: middle;
+}
+
+/* Product Image Styling */
+.product-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.price-cell {
+    color: var(--in-stock-color); /* Applying green color to price */
+    font-weight: 500;
+}
+
+/* Stock Status and Add to Cart Button (in product row) */
+.stock-status {
+    font-weight: 500;
+    margin-right: 15px;
+}
+
+.in-stock {
+    color: var(--in-stock-color);
+}
+
+.add-to-cart-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--button-color);
+    color: var(--text-color);
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #cbb29b;
+}
+
+/* --- Wishlist Footer (Link Management) --- */
+.wishlist-footer {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.footer-label {
+    font-weight: 500;
+    min-width: 80px; /* To align the input field better */
+}
+
+.wishlist-link-input {
+    flex-grow: 1;
+    max-width: 300px;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    background-color: #fff;
+    cursor: default; /* Indicates read-only */
+}
+
+.copy-link-btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--button-color);
+    color: var(--text-color);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.clear-wishlist-btn {
+    padding: 8px 10px;
+    border: none;
+    background: none;
+    color: var(--clear-wishlist-color);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.add-all-to-cart-btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--button-color);
+    color: var(--text-color);
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 768px) {
+    /* Responsive Table: Converts table to stacked cards layout */
+    .wishlist-table thead {
+        display: none; /* Hide the main header */
+    }
+
+    .wishlist-table, .wishlist-table tbody, .wishlist-table tr, .wishlist-table td {
+        display: block;
+        width: 100%;
+    }
+    
+    .wishlist-table tbody tr {
+        margin-bottom: 20px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: var(--border-radius);
+    }
+    
+    .wishlist-table tbody td {
+        text-align: right;
+        padding: 8px 0;
+        position: relative;
+        border: none;
+    }
+    
+    .wishlist-table tbody td::before {
+        content: attr(data-label); /* Display column headers as labels */
+        position: absolute;
+        left: 0;
+        font-weight: 500;
+    }
+
+    /* Adjust image and action button layout */
+    .wishlist-table td[data-label="Product"] {
+        text-align: center;
+    }
+    
+    .wishlist-table td[data-label="Stock Status"] {
+        text-align: left;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15px;
+        border-top: 1px solid #eee;
+    }
+    
+    .stock-status {
+        margin-right: 0;
+    }
+
+    /* Responsive Footer Layout */
+    .wishlist-footer {
+        flex-wrap: wrap; /* Allow items to wrap */
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .footer-label {
+        min-width: unset;
+        flex-basis: 100%; /* Label takes full width */
+        margin-bottom: -5px;
+    }
+
+    .wishlist-link-input {
+        flex-grow: 1;
+        max-width: 100%;
+    }
+
+    .copy-link-btn, .clear-wishlist-btn, .add-all-to-cart-btn {
+        flex-basis: calc(50% - 5px); /* Buttons take half width */
+        text-align: center;
+        padding: 10px 0;
+    }
+    
+    /* Move clear button next to copy link and add all to cart full width */
+    .copy-link-btn { order: 2; }
+    .clear-wishlist-btn { order: 3; flex-basis: auto; } /* Let clear wishlist use its natural width */
+    .add-all-to-cart-btn { order: 4; flex-basis: 100%; }
+}
+</style>
+120</head>
+<body>
+    <div class="header-top">
+        <span class="promo">Free Deliver Above 999</span>
+        <span class="promo-center">Get 25%Off for first order</span>
+        <span class="call-blink" id="callText">Call-123-456-789</span>
+    </div>
+    <header class="main-header">
+        <div class="logo-blink" id="logoText">
+          <span>Bakery</span>
+        </div>
+        <div class="search-bar">
+          <input type="text" placeholder="Search product" />
+          <button>&#128269;</button>
+        </div>
+       
+        <div class="icon-set" >
+          <div class="menu-container">
+            <button class="menu-toggle-button" aria-expanded="false">
+                <img src="images/pexels-cristian-rojas-8446838.png" alt="User Image/Account Icon">
+            </button>
+            
+            <div class="dropdown-menu">
+                <h3 class="menu-title">My Accounts</h3>
+                <hr class="menu-divider">
+                <ul class="menu-list">
+                    <li><a href="personal.html">Personal Information</a></li>
+                    <li><a href="downloadinvoice.html">My order</a></li>
+                    <li><a href="track.html">Tracking order</a></li>
+                    <li><a href="password.html">Password Manager</a></li>
+                    <li class="logout-item"><a href="logout.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+          <button title="Heart" onclick="window.location.href='heart.html'"><img src="images/heart.png" alt="Heart" /></button>
+          <button title="Add to Cart" onclick="window.location.href='buynow.html'"><img src="images/add to cart.png" alt="Cart" /></button>
+          <button title="Notifications" onclick="window.location.href='index.html'"><img src="images/notification.jpeg" alt="Notifications" /></button>
+        </div>
+      </header>
+      
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="category.html">Categories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="blog.html">Blog</a>
+        <a href="contactus.html">Contact us</a>
+    </nav>
+<div class="wishlist-container">
+    <table class="wishlist-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Names</th>
+                <th>Price</th>
+                <th>Date Added</th>
+                <th>Stock Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td data-label="Product">
+                    <img src="images/0016ebb8-d67c-4e97-88ae-fefa8abda763 1.png" alt="Birthday Browny Mac Cake" class="product-image">
+                </td>
+                <td data-label="Names">Birthday Browny Mac</td>
+                <td data-label="Price" class="price-cell">₹850</td>
+                <td data-label="Date Added">22 August 2025</td>
+                <td data-label="Stock Status">
+                    <span class="stock-status in-stock">InStock</span>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="wishlist-footer">
+        <span class="footer-label">Wishlist link</span>
+        <input type="text" value="http://example.com" readonly class="wishlist-link-input">
+        <button class="copy-link-btn">Copy link</button>
+        <button class="clear-wishlist-btn">Clear Wishlist</button>
+        <button class="add-all-to-cart-btn">Add to Cart</button>
+    </div>
+</div>
+
+            <!-- Footer links section -->
+            <div class="footer-main">
+                <div class="footer-brand">
+                  <div class="brand-circle">
+                    <span class="brand-text">Bakery</span>
+                  </div>
+                </div>
+                <div class="footer-links">
+                  <div>
+                    <span>Customer service</span><br>
+                    <a href="#">My Account</a><br>
+                    <a href="#">Checkup</a><br>
+                    <a href="#">FAQ</a><br>
+                    <a href="#">Return</a>
+                  </div>
+                  <div>
+                    <span>Company</span><br>
+                    <a href="#">About us</a><br>
+                    <a href="#">Blogs</a><br>
+                    <a href="#">Contact us</a><br>
+                    <a href="#">Career</a>
+                  </div>
+                  <div>
+                    <span>Our information</span><br>
+                    <a href="#">Privacy</a><br>
+                    <a href="#">Terms & Condition</a><br>
+                    <a href="#">Customer Feed back</a>
+                  </div>
+                  <div class="footer-contact">
+                    <span>Mobile: 123–456–789</span><br>
+                    <span>Email_Bakery@gmail.com</span><br>
+                    <span>Address : 12, north city-001</span>
+                    <div class="footer-social">
+                      <a href="#" title="Whatsapp"><img src="whatsapp-icon.png" alt="Whatsapp"></a>
+                      <a href="#" title="Call"><img src="call-icon.png" alt="Call"></a>
+                      <a href="#" title="Instagram"><img src="instagram-icon.png" alt="Instagram"></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            
+              <!-- Copyright -->
+              <div class="footer-copy">
+                <span>© 2025 Bakery. co. All rights reserved.</span><br>
+                <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+              </div>
+            </footer>
+            
+            
+        
+        
+      <script>
+          // script.js
+  // Call text blinks green and brown
+  const call = document.getElementById('callText');
+  let callIsGreen = true;
+  setInterval(() => {
+      if (callIsGreen) {
+          call.style.color = '#8d6b41'; // Brown
+      } else {
+          call.style.color = '#2ecc40'; // Green
+      }
+      callIsGreen = !callIsGreen;
+  }, 700);
+  
+  // Logo text blinks red and light brown
+  const logo = document.getElementById('logoText');
+  let logoIsRed = true;
+  setInterval(() => {
+      if (logoIsRed) {
+          logo.firstElementChild.style.color = '#fa5050'; // Red
+      } else {
+          logo.firstElementChild.style.color = '#daab82'; // Light brown
+      }
+      logoIsRed = !logoIsRed;
+  }, 850);
+  
+
+  
+  
+    
+  
+      </script>
+  </body>
+  </html>

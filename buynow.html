@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Header Example</title>
+    <link rel="stylesheet" href="css/styles.css">
+<!-- CSS: Responsive Layout and Styling -->
+<style>
+    body {
+      background: #fbeef3;
+      font-family: 'Nunito', Arial, sans-serif;
+    }
+    
+    .cart-container {
+      max-width: 900px;
+      margin: 3rem auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    
+    .cart-table {
+      flex: 2;
+      min-width: 300px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+      overflow: hidden;
+    }
+    
+    .cart-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .cart-table th, .cart-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .cart-table th {
+      background: #e1c39b;
+    }
+    
+    .product-img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    
+    .quantity-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-right: 0.8rem;
+    }
+    
+    .quantity-control button {
+      background: #f8f3e8;
+      border: none;
+      border-radius: 3px;
+      width: 32px;
+      height: 32px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    
+    .product-price {
+      color: #3dbe7e;
+      font-weight: bold;
+    }
+    
+    .summary-actions {
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .order-summary {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 1.3rem 1rem 1.5rem;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    }
+    
+    .order-summary h4 {
+      margin-bottom: 1rem;
+    }
+    
+    .summary-list div {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+    }
+    
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-top: 1rem;
+      font-size: 1.13rem;
+    }
+    
+    .highlight {
+      color: #3dbe7e;
+      font-weight: 700;
+    }
+    
+    .checkout-btn {
+      width: 100%;
+      margin-top: 1.1rem;
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 0.7rem;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    
+    .coupon-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    
+    .coupon-input {
+      border: 1px solid #bbb;
+      padding: 0.6rem 1rem;
+      border-radius: 2rem;
+      font-size: 1rem;
+      min-width: 112px;
+    }
+    
+    .apply-btn {
+      background: #e1c39b;
+      color: #222;
+      border: none;
+      padding: 0.6rem 1.5rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    
+    .clear-btn {
+      background: none;
+      border: none;
+      color: #e1c39b;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-left: 0.8rem;
+    }
+    
+    @media (max-width: 750px) {
+      .cart-container {
+        flex-direction: column;
+        gap: 1rem;
+        margin: 1.5rem;
+      }
+      .cart-table, .summary-actions {
+        min-width: unset;
+        width: 100%;
+      }
+      .summary-actions {
+        flex-direction: column;
+      }
+      .coupon-actions {
+        margin-top: 1rem;
+      }
+    }
+    </style>
+  </head>
+  <body>
+      <div class="header-top">
+          <span class="promo">Free Deliver Above 999</span>
+          <span class="promo-center">Get 25%Off for first order</span>
+          <span class="call-blink" id="callText">Call-123-456-789</span>
+      </div>
+      <header class="main-header">
+          <div class="logo-blink" id="logoText">
+            <span>Bakery</span>
+          </div>
+          <div class="search-bar">
+            <input type="text" placeholder="Search product" />
+            <button>&#128269;</button>
+          </div>
+    
+          <div class="icon-set" >
+            <div class="menu-container">
+              <button class="menu-toggle-button" aria-expanded="false">
+                  <img src="images/pexels-cristian-rojas-8446838.png" alt="User Image/Account Icon">
+              </button>
+              
+              <div class="dropdown-menu">
+                  <h3 class="menu-title">My Accounts</h3>
+                  <hr class="menu-divider">
+                  <ul class="menu-list">
+                      <li><a href="personal.html">Personal Information</a></li>
+                      <li><a href="downloadinvoice.html">My order</a></li>
+                      <li><a href="track.html">Tracking order</a></li>
+                      <li><a href="password.html">Password Manager</a></li>
+                      <li class="logout-item"><a href="logout.html">Logout</a></li>
+                  </ul>
+              </div>
+          </div>
+            <button title="Heart" onclick="window.location.href='heart.html'"><img src="images/heart.png" alt="Heart" /></button>
+            <button title="Add to Cart" onclick="window.location.href='buynow.html'"><img src="images/add to cart.png" alt="Cart" /></button>
+            <button title="Notifications" onclick="window.location.href='index.html'"><img src="images/notification.jpeg" alt="Notifications" /></button>
+          </div>
+        </header>
+        
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="category.html">Categories</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="blog.html">Blog</a>
+          <a href="contactus.html">Contact us</a>
+      </nav>
+
+    <!-- HTML: Cart and Order Summary Section -->
+<div class="cart-container">
+    <div class="cart-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Names</th>
+            <th>Quantity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <img class="product-img" src="images/0016ebb8-d67c-4e97-88ae-fefa8abda763 1.png" alt="Birthday Brownie Mac" />
+            </td>
+            <td>Birthday Browny Mac</td>
+            <td>
+              <div class="quantity-control">
+                <button aria-label="Decrease" onclick="changeQuantity(-1)">-</button>
+                <span id="qty">1</span>
+                <button aria-label="Increase" onclick="changeQuantity(1)">+</button>
+              </div>
+              <span class="product-price">₹850</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <div class="summary-actions">
+      <div class="order-summary">
+        <h4>Order Summary</h4>
+        <div class="summary-list">
+          <div><span>Items</span><span>1</span></div>
+          <div><span>Subtotal</span><span>Rs.1000</span></div>
+          <div><span>Shipping</span><span>Rs.0.0</span></div>
+          <div><span>Taxes</span><span>Rs.0.0</span></div>
+          <div><span>Coupen Discount</span><span>Rs.150</span></div>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span class="highlight">₹850</span>
+        </div>
+        <button class="checkout-btn" onclick="window.location.href='proceed.html'">Proceed to checkout</button>
+      </div>
+  
+      <div class="coupon-actions">
+        <input type="text" placeholder="Coupencode" class="coupon-input" />
+        <button class="apply-btn">Apply coupen</button>
+        <button class="clear-btn">Clear Shopping cart</button>
+      </div>
+    </div>
+  </div>
+  <footer class="bakery-footer">
+    <!-- Top features section -->
+    <div class="footer-features">
+      <div class="feature">
+        <img src="images/pAY.png" alt="Free shipping">
+        <div>
+          <span class="feat-title pink">Free shipping</span>
+          <span class="feat-desc">free shipping on all your order</span>
+        </div>
+      </div>
+      <div class="feature">
+        <img src="images/kkll.png" alt="Secure payment">
+        <div>
+          <span class="feat-title purple">Secure payment</span>
+          <span class="feat-desc">We ensure your money is save</span>
+        </div>
+      </div>
+      <div class="feature">
+        <img src="images/pexels-cottonbro-cg-studio-70588080-8832724.png" alt="24/7 Customersupport">
+        <div>
+          <span class="feat-title red">24/7 Customersupport</span>
+          <span class="feat-desc">instant access to success</span>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Footer links section -->
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="brand-circle">
+          <span class="brand-text">Bakery</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div>
+          <span>Customer service</span><br>
+          <a href="#">My Account</a><br>
+          <a href="#">Checkup</a><br>
+          <a href="#">FAQ</a><br>
+          <a href="#">Return</a>
+        </div>
+        <div>
+          <span>Company</span><br>
+          <a href="#">About us</a><br>
+          <a href="#">Blogs</a><br>
+          <a href="#">Contact us</a><br>
+          <a href="#">Career</a>
+        </div>
+        <div>
+          <span>Our information</span><br>
+          <a href="#">Privacy</a><br>
+          <a href="#">Terms & Condition</a><br>
+          <a href="#">Customer Feed back</a>
+        </div>
+        <div class="footer-contact">
+          <span>Mobile: 123–456–789</span><br>
+          <span>Email_Bakery@gmail.com</span><br>
+          <span>Address : 12, north city-001</span>
+          <div class="footer-social">
+            <a href="#" title="Whatsapp"><img src="whatsapp-icon.png" alt="Whatsapp"></a>
+            <a href="#" title="Call"><img src="call-icon.png" alt="Call"></a>
+            <a href="#" title="Instagram"><img src="instagram-icon.png" alt="Instagram"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Copyright -->
+    <div class="footer-copy">
+      <span>© 2025 Bakery. co. All rights reserved.</span><br>
+      <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+  
+  
+
+
+<script>
+// script.js
+// Call text blinks green and brown
+const call = document.getElementById('callText');
+let callIsGreen = true;
+setInterval(() => {
+if (callIsGreen) {
+call.style.color = '#8d6b41'; // Brown
+} else {
+call.style.color = '#2ecc40'; // Green
+}
+callIsGreen = !callIsGreen;
+}, 700);
+
+// Logo text blinks red and light brown
+const logo = document.getElementById('logoText');
+let logoIsRed = true;
+setInterval(() => {
+if (logoIsRed) {
+logo.firstElementChild.style.color = '#fa5050'; // Red
+} else {
+logo.firstElementChild.style.color = '#daab82'; // Light brown
+}
+logoIsRed = !logoIsRed;
+}, 850);
+
+
+
+  
+function changeQuantity(delta) {
+  const qtySpan = document.getElementById('qty');
+  let qty = parseInt(qtySpan.textContent);
+  qty = Math.max(1, qty + delta);
+  qtySpan.textContent = qty;
+}
+
+
+
+</script>
+</body>
+</html>
+
+  
+
+ 

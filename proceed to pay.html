@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Header Example</title>
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    body {
+      background: #faecf4;
+      font-family: 'Nunito', Arial, sans-serif;
+    }
+    
+    .checkout-page {
+      max-width: 950px;
+      margin: 2rem auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+    
+    .product-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #bbb;
+      border-radius: 7px 7px 0 0;
+      padding: 1rem 0.7rem;
+      gap: 2rem;
+    }
+    
+    .prod-img {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    
+    .prod-info {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 1.13rem;
+    }
+    
+    .prod-name { font-weight: 500; }
+    .prod-date { color: #555; font-size: 1rem; }
+    
+    .prod-price {
+      color: #3dbe7e;
+      font-weight: 700;
+      font-size: 1.21rem;
+      margin-left: auto;
+    }
+    
+    .summary-payment-section {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.7rem;
+    }
+    
+    .order-summary-card {
+      background: #fff;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+      min-width: 270px;
+      padding: 1.3rem 1rem 1.5rem;
+    }
+    
+    .order-summary-card h4 {margin-bottom: 1rem;}
+    
+    .summary-list div {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+    }
+    
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-top: 1rem;
+      font-size: 1.12rem;
+    }
+    
+    .highlight { color: #3dbe7e; font-weight: 650;}
+    
+    .payment-method-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+      min-width: 270px;
+      padding: 1.3rem 1rem 1.5rem;
+      position: relative;
+    }
+    
+    .dropdown-btn {
+      background: none;
+      border: none;
+      font-size: 1.15rem;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      margin-bottom: 0.9rem;
+    }
+    
+    #toggle-arrow { font-size: 1.21rem; transition: transform 0.2s; }
+    
+    .payment-dropdown {
+      display: none;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .payment-dropdown.show {
+      display: flex;
+    }
+    
+    .pay-option {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.08rem;
+      cursor: pointer;
+      transition: background 0.14s;
+      padding: 0.24rem 0.12rem;
+      border-radius: 4px;
+    }
+    .pay-option:hover {
+      background: #fbeef3;
+    }
+    
+    .pay-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+    
+    @media (max-width: 800px) {
+      .summary-payment-section { flex-direction: column; gap: 1.2rem;}
+      .order-summary-card, .payment-method-card { min-width: unset; width: 100%; }
+      .prod-img { width: 77px; height: 77px;}
+      .product-row { flex-direction: column; align-items: flex-start; gap: 1rem;}
+      .prod-price { margin-left: 0;}
+    }
+    </style>
+  </head>
+  <body>
+      <div class="header-top">
+          <span class="promo">Free Deliver Above 999</span>
+          <span class="promo-center">Get 25%Off for first order</span>
+          <span class="call-blink" id="callText">Call-123-456-789</span>
+      </div>
+      <header class="main-header">
+          <div class="logo-blink" id="logoText">
+            <span>Bakery</span>
+          </div>
+          <div class="search-bar">
+            <input type="text" placeholder="Search product" />
+            <button>&#128269;</button>
+          </div>
+         
+          <div class="icon-set" >
+            <div class="menu-container">
+              <button class="menu-toggle-button" aria-expanded="false">
+                  <img src="images/pexels-cristian-rojas-8446838.png" alt="User Image/Account Icon">
+              </button>
+              
+              <div class="dropdown-menu">
+                  <h3 class="menu-title">My Accounts</h3>
+                  <hr class="menu-divider">
+                  <ul class="menu-list">
+                      <li><a href="personal.html">Personal Information</a></li>
+                      <li><a href="downloadinvoice.html">My order</a></li>
+                      <li><a href="track.html">Tracking order</a></li>
+                      <li><a href="password.html">Password Manager</a></li>
+                      <li class="logout-item"><a href="logout.html">Logout</a></li>
+                  </ul>
+              </div>
+          </div>
+            <button title="Heart" onclick="window.location.href='heart.html'"><img src="images/heart.png" alt="Heart" /></button>
+            <button title="Add to Cart" onclick="window.location.href='buynow.html'"><img src="images/add to cart.png" alt="Cart" /></button>
+            <button title="Notifications" onclick="window.location.href='index.html'"><img src="images/notification.jpeg" alt="Notifications" /></button>
+          </div>
+        </header>
+        
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="category.html">Categories</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="blog.html">Blog</a>
+          <a href="contactus.html">Contact us</a>
+      </nav>
+    <div class="checkout-page">
+        <!-- Product Row -->
+        <div class="product-row">
+          <img class="prod-img" src="images/0016ebb8-d67c-4e97-88ae-fefa8abda763 1.png" alt="Birthday Brownie Mac">
+          <div class="prod-info">
+            <span class="prod-name">Birthday Browny Mac</span>
+            <span class="prod-date">22 August 2025</span>
+          </div>
+          <span class="prod-price">₹850</span>
+        </div>
+      
+        <div class="summary-payment-section">
+          <!-- Order Summary -->
+          <div class="order-summary-card">
+            <h4>Order Summary</h4>
+            <div class="summary-list">
+              <div><span>Items</span><span>1</span></div>
+              <div><span>Subtotal</span><span>Rs.1000</span></div>
+              <div><span>Shipping</span><span>Rs.0.0</span></div>
+              <div><span>Taxes</span><span>Rs.0.0</span></div>
+              <div><span>Coupen Discount</span><span>Rs.150</span></div>
+            </div>
+            <div class="summary-total">
+              <span>Total</span>
+              <span class="highlight">₹850</span>
+            </div>
+          </div>
+      
+          <!-- Choose Payment Dropdown -->
+          <div class="payment-method-card">
+            <button class="dropdown-btn" onclick="toggleMenu()">
+              <span><strong>Choose payment</strong></span>
+              <span id="toggle-arrow">&#9650;</span>
+            </button>
+            <div class="payment-dropdown" id="paymentDropdown">
+              <div class="pay-option"  onclick="openGooglePay()"><span>Google Pay</span> 
+                <img src="images/googlepay.png" alt="Google Pay" class="pay-logo"></div>
+              <div class="pay-option"  onclick="openGooglePay()"><span>Phone Pay</span>
+                <img src="images/phonepay.png" alt="PhonePay" class="pay-logo"></div>
+              <div class="pay-option"  onclick="openGooglePay()"><span>Pay Pal</span>
+                <img src="images/paypal.png" alt="PayPal" class="pay-logo"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+            <!-- Footer links section -->
+            <div class="footer-main">
+              <div class="footer-brand">
+                <div class="brand-circle">
+                  <span class="brand-text">Bakery</span>
+                </div>
+              </div>
+              <div class="footer-links">
+                <div>
+                  <span>Customer service</span><br>
+                  <a href="#">My Account</a><br>
+                  <a href="#">Checkup</a><br>
+                  <a href="#">FAQ</a><br>
+                  <a href="#">Return</a>
+                </div>
+                <div>
+                  <span>Company</span><br>
+                  <a href="#">About us</a><br>
+                  <a href="#">Blogs</a><br>
+                  <a href="#">Contact us</a><br>
+                  <a href="#">Career</a>
+                </div>
+                <div>
+                  <span>Our information</span><br>
+                  <a href="#">Privacy</a><br>
+                  <a href="#">Terms & Condition</a><br>
+                  <a href="#">Customer Feed back</a>
+                </div>
+                <div class="footer-contact">
+                  <span>Mobile: 123–456–789</span><br>
+                  <span>Email_Bakery@gmail.com</span><br>
+                  <span>Address : 12, north city-001</span>
+                  <div class="footer-social">
+                    <a href="#" title="Whatsapp"><img src="whatsapp-icon.png" alt="Whatsapp"></a>
+                    <a href="#" title="Call"><img src="call-icon.png" alt="Call"></a>
+                    <a href="#" title="Instagram"><img src="instagram-icon.png" alt="Instagram"></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          
+            <!-- Copyright -->
+            <div class="footer-copy">
+              <span>© 2025 Bakery. co. All rights reserved.</span><br>
+              <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+            </div>
+          </footer>
+          
+          
+      
+      
+    <script>
+        // script.js
+// Call text blinks green and brown
+const call = document.getElementById('callText');
+let callIsGreen = true;
+setInterval(() => {
+    if (callIsGreen) {
+        call.style.color = '#8d6b41'; // Brown
+    } else {
+        call.style.color = '#2ecc40'; // Green
+    }
+    callIsGreen = !callIsGreen;
+}, 700);
+
+// Logo text blinks red and light brown
+const logo = document.getElementById('logoText');
+let logoIsRed = true;
+setInterval(() => {
+    if (logoIsRed) {
+        logo.firstElementChild.style.color = '#fa5050'; // Red
+    } else {
+        logo.firstElementChild.style.color = '#daab82'; // Light brown
+    }
+    logoIsRed = !logoIsRed;
+}, 850);
+
+
+
+function toggleMenu() {
+  const menu = document.getElementById('paymentDropdown');
+  const arrow = document.getElementById('toggle-arrow');
+  menu.classList.toggle('show');
+  // Change arrow direction
+  if (menu.classList.contains('show')) {
+    arrow.innerHTML = '&#9660;'; // down
+  } else {
+    arrow.innerHTML = '&#9650;'; // up
+  }
+}
+
+
+  function openGooglePay() {
+    // Open the success page in the same tab or modify '_blank' for new tab
+    window.location.href = 'success.html'; 
+  }
+
+  
+
+    </script>
+</body>
+</html>
+      
+    
+  
+       
+   

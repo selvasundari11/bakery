@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Header Example</title>
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    /* Variables for colors and spacing (same as previous response) */
+:root {
+    --bg-color: #fcebeb; /* Light pink background */
+    --button-color: #dcbca3; /* Tan/beige button color */
+    --active-bg-color: #000; /* Black for active button */
+    --active-text-color: #fff; /* White for active button text */
+    --text-color: #000;
+    --border-radius: 5px;
+}
+
+/* Overall container and layout */
+.account-settings {
+    display: flex;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: var(--bg-color);
+    border-radius: var(--border-radius);
+    gap: 30px;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    min-width: 250px;
+    gap: 15px;
+}
+
+.nav-button {
+    padding: 15px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    text-align: left;
+    cursor: pointer;
+    font-weight: 500;
+    /* Default (inactive) button style */
+    background-color: var(--button-color);
+    color: var(--text-color);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-button:hover {
+    background-color: #cbb29b;
+}
+
+.nav-button.active {
+    background-color: var(--active-bg-color);
+    color: var(--active-text-color);
+    box-shadow: none;
+}
+
+/* Logout Confirmation Section Styling */
+.logout-confirmation {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding-top: 5px; /* Adjusting for better vertical alignment with sidebar */
+    gap: 20px;
+}
+
+.logout-title {
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.logout-message {
+    font-size: 16px;
+    margin: 0;
+}
+
+.logout-confirm-button {
+    align-self: flex-start; /* Aligns button to the left */
+    padding: 12px 30px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    background-color: var(--button-color);
+    color: var(--text-color);
+    transition: background-color 0.2s;
+    /* Apply box-shadow to match the input/button style */
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); 
+}
+
+.logout-confirm-button:hover {
+    background-color: #cbb29b;
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 768px) {
+    .account-settings {
+        flex-direction: column; /* Stacks sidebar and content vertically */
+        padding: 15px;
+        gap: 20px;
+    }
+
+    .sidebar {
+        flex-direction: row; /* Changes sidebar to horizontal for smaller screens */
+        overflow-x: auto; /* Allows scrolling if buttons don't fit */
+        width: 100%;
+        min-width: unset;
+        gap: 10px;
+        padding-bottom: 10px;
+    }
+    
+    .nav-button {
+        flex-shrink: 0; /* Prevents buttons from shrinking */
+        min-width: 150px; /* Ensures buttons are readable */
+        text-align: center;
+        padding: 10px 15px;
+    }
+
+    .logout-confirm-button {
+        align-self: stretch; /* Make the button full width on small screens */
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header-top">
+        <span class="promo">Free Deliver Above 999</span>
+        <span class="promo-center">Get 25%Off for first order</span>
+        <span class="call-blink" id="callText">Call-123-456-789</span>
+    </div>
+    <header class="main-header">
+        <div class="logo-blink" id="logoText">
+          <span>Bakery</span>
+        </div>
+        <div class="search-bar">
+          <input type="text" placeholder="Search product" />
+          <button>&#128269;</button>
+        </div>
+       
+        <div class="icon-set" >
+          <div class="menu-container">
+            <button class="menu-toggle-button" aria-expanded="false">
+                <img src="images/pexels-cristian-rojas-8446838.png" alt="User Image/Account Icon">
+            </button>
+            
+            <div class="dropdown-menu">
+                <h3 class="menu-title">My Accounts</h3>
+                <hr class="menu-divider">
+                <ul class="menu-list">
+                    <li><a href="personal.html">Personal Information</a></li>
+                    <li><a href="downloadinvoice.html">My order</a></li>
+                    <li><a href="track.html">Tracking order</a></li>
+                    <li><a href="password.html">Password Manager</a></li>
+                    <li class="logout-item"><a href="logout.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+          <button title="Heart" onclick="window.location.href='heart.html'"><img src="images/heart.png" alt="Heart" /></button>
+          <button title="Add to Cart" onclick="window.location.href='buynow.html'"><img src="images/add to cart.png" alt="Cart" /></button>
+          <button title="Notifications" onclick="window.location.href='index.html'"><img src="images/notification.jpeg" alt="Notifications" /></button>
+        </div>
+      </header>
+      
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="category.html">Categories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="blog.html">Blog</a>
+        <a href="contactus.html">Contact us</a>
+    </nav>
+<div class="account-settings">
+    <div class="sidebar">
+        <button class="nav-button">Personal Information</button>
+        <button class="nav-button">My Order</button>
+        <button class="nav-button">Password Manager</button>
+        <button class="nav-button active">Logout</button>
+    </div>
+    <div class="logout-confirmation">
+        <h2 class="logout-title">Log Out</h2>
+        <p class="logout-message">Are you sure, you want to log out?</p>
+        <button class="logout-confirm-button">Yes, Logout</button>
+    </div>
+</div>
+
+            <!-- Footer links section -->
+            <div class="footer-main">
+                <div class="footer-brand">
+                  <div class="brand-circle">
+                    <span class="brand-text">Bakery</span>
+                  </div>
+                </div>
+                <div class="footer-links">
+                  <div>
+                    <span>Customer service</span><br>
+                    <a href="#">My Account</a><br>
+                    <a href="#">Checkup</a><br>
+                    <a href="#">FAQ</a><br>
+                    <a href="#">Return</a>
+                  </div>
+                  <div>
+                    <span>Company</span><br>
+                    <a href="#">About us</a><br>
+                    <a href="#">Blogs</a><br>
+                    <a href="#">Contact us</a><br>
+                    <a href="#">Career</a>
+                  </div>
+                  <div>
+                    <span>Our information</span><br>
+                    <a href="#">Privacy</a><br>
+                    <a href="#">Terms & Condition</a><br>
+                    <a href="#">Customer Feed back</a>
+                  </div>
+                  <div class="footer-contact">
+                    <span>Mobile: 123–456–789</span><br>
+                    <span>Email_Bakery@gmail.com</span><br>
+                    <span>Address : 12, north city-001</span>
+                    <div class="footer-social">
+                      <a href="#" title="Whatsapp"><img src="whatsapp-icon.png" alt="Whatsapp"></a>
+                      <a href="#" title="Call"><img src="call-icon.png" alt="Call"></a>
+                      <a href="#" title="Instagram"><img src="instagram-icon.png" alt="Instagram"></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            
+              <!-- Copyright -->
+              <div class="footer-copy">
+                <span>© 2025 Bakery. co. All rights reserved.</span><br>
+                <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+              </div>
+            </footer>
+            
+            
+        
+        
+      <script>
+          // script.js
+  // Call text blinks green and brown
+  const call = document.getElementById('callText');
+  let callIsGreen = true;
+  setInterval(() => {
+      if (callIsGreen) {
+          call.style.color = '#8d6b41'; // Brown
+      } else {
+          call.style.color = '#2ecc40'; // Green
+      }
+      callIsGreen = !callIsGreen;
+  }, 700);
+  
+  // Logo text blinks red and light brown
+  const logo = document.getElementById('logoText');
+  let logoIsRed = true;
+  setInterval(() => {
+      if (logoIsRed) {
+          logo.firstElementChild.style.color = '#fa5050'; // Red
+      } else {
+          logo.firstElementChild.style.color = '#daab82'; // Light brown
+      }
+      logoIsRed = !logoIsRed;
+  }, 850);
+  
+
+  
+  
+    
+  
+      </script>
+  </body>
+  </html>
